@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DisasterPrep</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: #007bff; }
+        .priority-students { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .student-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid #e9ecef; }
+        .disability-badge { background: #ffc107; color: #212529; padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+        .drill-upload { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .upload-area { border: 2px dashed #007bff; padding: 2rem; text-align: center; border-radius: 8px; cursor: pointer; transition: background-color 0.3s; }
+        .upload-area:hover { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛡️ DisasterPrep Admin</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html" class="active">Admin Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>📊 Admin Dashboard</h1>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-number">156</div>
+                <div>Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div>Drills This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">78%</div>
+                <div>Average Preparedness</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div>Priority Students</div>
+            </div>
+        </div>
+
+        <div class="priority-students">
+            <h2>🎯 Students Requiring Priority Training</h2>
+            <div class="student-item">
+                <div>
+                    <strong>Rahul Kumar</strong> - Class 10A
+                    <span class="disability-badge">Special Needs</span>
+                </div>
+                <div>
+                    <span>Last Score: 45%</span>
+                    <button class="btn-primary" style="margin-left: 1rem;">Assign Training</button>
+                </div>
+            </div>
+            <div class="student-item">
+                <div><strong>Priya Singh</strong> - Class 9B</div>
+                <div>
+                    <span>Last Score: 52%</span>
+                    <button class="btn-primary" style="margin-left: 1rem;">Assign Training</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="drill-upload">
+            <h2>📸 Submit Drill Evidence</h2>
+            <form id="drillForm">
+                <select id="drillType" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+                    <option value="fire">Fire Drill</option>
+                    <option value="earthquake">Earthquake Drill</option>
+                    <option value="flood">Flood Response</option>
+                </select>
+                
+                <div class="upload-area" onclick="document.getElementById('mediaUpload').click()">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📁</div>
+                    <div>Click to upload photos/videos</div>
+                </div>
+                <input type="file" id="mediaUpload" multiple accept="image/*,video/*" style="display: none;">
+                
+                <textarea id="drillNotes" style="width: 100%; height: 100px; padding: 0.5rem; margin: 1rem 0;" placeholder="Add drill notes..."></textarea>
+                
+                <button type="submit" class="btn-primary">Submit Drill Report</button>
+            </form>
+            <div id="uploadStatus" style="margin-top: 1rem;"></div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('drillForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('uploadStatus');
+            status.innerHTML = '<div style="color: #007bff;">Uploading...</div>';
+            setTimeout(() => {
+                status.innerHTML = '<div style="color: #28a745;">✅ Drill report submitted successfully!</div>';
+                document.getElementById('drillForm').reset();
+            }, 2000);
+        });
+
+        document.getElementById('mediaUpload').addEventListener('change', function() {
+            const files = this.files;
+            const uploadArea = document.querySelector('.upload-area');
+            if (files.length > 0) {
+                uploadArea.innerHTML = `<div style="font-size: 2rem; margin-bottom: 1rem;">✅</div><div>${files.length} file(s) selected</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - DisasterPrep</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .profile-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem; display: flex; align-items: center; gap: 2rem; }
+        .profile-avatar { width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid rgba(255,255,255,0.3); }
+        .profile-badges { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+        .badge.role { background: rgba(255,255,255,0.2); }
+        .badge.region { background: rgba(255,255,255,0.1); }
+        .profile-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #007bff; display: block; }
+        .progress-section { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .progress-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid #e9ecef; }
+        .progress-bar { width: 200px; height: 10px; background: #e9ecef; border-radius: 5px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #28a745, #20c997); transition: width 0.3s ease; }
+        .achievements { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .achievement-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .achievement-item { text-align: center; padding: 1rem; border: 2px solid #e9ecef; border-radius: 8px; transition: all 0.3s ease; }
+        .achievement-item.earned { border-color: #28a745; background: #f8fff9; }
+        .achievement-item.locked { opacity: 0.5; background: #f8f9fa; }
+        .achievement-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛡️ DisasterPrep</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="emergency-kits.html">Emergency Kits</a></li>
+                <li><a href="simulations.html">Simulations</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="profile-container">
+        <section class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">👤</div>
+            <div class="profile-info">
+                <h1 id="userName">User Name</h1>
+                <p id="userEmail">user@example.com</p>
+                <div class="profile-badges">
+                    <span class="badge role" id="userRole">Student</span>
+                    <span class="badge region" id="userRegion">Region</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-stats">
+            <div class="stat-card">
+                <span class="stat-number" id="totalSimulations">0</span>
+                <span class="stat-label">Simulations Completed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="averageScore">0%</span>
+                <span class="stat-label">Average Score</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="totalTime">0h</span>
+                <span class="stat-label">Time Spent Training</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="drillsAttended">0</span>
+                <span class="stat-label">Drills Attended</span>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <h2>📈 Learning Progress</h2>
+            <div class="progress-item">
+                <div><strong>Earthquake Preparedness</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="earthquakeProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div><strong>Fire Safety</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="fireProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div><strong>Flood Response</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="floodProgress" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="achievements">
+            <h2>🏆 Achievements</h2>
+            <div class="achievement-grid">
+                <div class="achievement-item locked" id="firstSimulation">
+                    <span class="achievement-icon">🎯</span>
+                    <div>First Simulation</div>
+                </div>
+                <div class="achievement-item locked" id="perfectScore">
+                    <span class="achievement-icon">⭐</span>
+                    <div>Perfect Score</div>
+                </div>
+                <div class="achievement-item locked" id="weeklyStreak">
+                    <span class="achievement-icon">🔥</span>
+                    <div>Weekly Warrior</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfileData();
+            loadUserProgress();
+        });
+
+        function loadProfileData() {
+            const user = JSON.parse(localStorage.getItem('disasterPrepUser')) || {
+                username: 'Demo User',
+                email: 'demo@school.edu',
+                role: 'student',
+                region: 'north'
+            };
+
+            document.getElementById('userName').textContent = user.username;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('userRole').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            document.getElementById('userRegion').textContent = getRegionName(user.region);
+
+            const avatarEmojis = { student: '👨‍🎓', teacher: '👩‍🏫', admin: '👨‍💼', janitor: '👨‍🔧' };
+            document.getElementById('profileAvatar').textContent = avatarEmojis[user.role] || '👤';
+        }
+
+        function getRegionName(region) {
+            const names = { north: 'North India', south: 'South India', east: 'East India', west: 'West India', coastal: 'Coastal Areas' };
+            return names[region] || region;
+        }
+
+        function loadUserProgress() {
+            const progress = JSON.parse(localStorage.getItem('userProgress')) || { simulations: 0, avgScore: 0, timeSpent: 0, drillsAttended: 0 };
+
+            document.getElementById('totalSimulations').textContent = progress.simulations;
+            document.getElementById('averageScore').textContent = progress.avgScore + '%';
+            document.getElementById('totalTime').textContent = Math.round(progress.timeSpent) + 'h';
+            document.getElementById('drillsAttended').textContent = progress.drillsAttended || 0;
+
+            const progressBars = {
+                earthquakeProgress: Math.min(progress.avgScore + 20, 100),
+                fireProgress: Math.min(progress.avgScore + 10, 100),
+                floodProgress: Math.min(progress.avgScore, 100)
+            };
+
+            Object.entries(progressBars).forEach(([id, percentage]) => {
+                document.getElementById(id).style.width = percentage + '%';
+            });
+
+            if (progress.simulations > 0) {
+                document.getElementById('firstSimulation').classList.remove('locked');
+                document.getElementById('firstSimulation').classList.add('earned');
+            }
+        }
+    </script>
+</body>
+</html>

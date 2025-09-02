@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Simulations - DisasterPrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛡️ DisasterPrep</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="emergency-kits.html">Emergency Kits</a></li>
+                <li><a href="simulations.html" class="active">Simulations</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>🎮 Virtual Disaster Simulations</h1>
+        
+        <div class="user-progress">
+            <h2>Your Progress</h2>
+            <div class="progress-stats">
+                <div class="stat">
+                    <span class="number" id="completedSims">0</span>
+                    <span class="label">Completed</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="avgScore">0%</span>
+                    <span class="label">Avg Score</span>
+                </div>
+                <div class="stat">
+                    <span class="number" id="timeSpent">0h</span>
+                    <span class="label">Time Spent</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="simulations-grid">
+            <div class="simulation-card" data-type="earthquake">
+                <div class="sim-header">
+                    <h3>🏫 Earthquake Drill</h3>
+                    <span class="difficulty beginner">Beginner</span>
+                </div>
+                <p>Practice Drop, Cover, and Hold in a virtual classroom</p>
+                <div class="sim-details">
+                    <span>⏱️ 5-10 min</span>
+                    <span>📊 Basic Level</span>
+                </div>
+                <button onclick="startSimulation('earthquake')" class="btn-primary">Start Simulation</button>
+            </div>
+
+            <div class="simulation-card" data-type="fire">
+                <div class="sim-header">
+                    <h3>🔥 Fire Evacuation</h3>
+                    <span class="difficulty intermediate">Intermediate</span>
+                </div>
+                <p>Navigate through smoke-filled hallways to safety</p>
+                <div class="sim-details">
+                    <span>⏱️ 10-15 min</span>
+                    <span>📊 Intermediate</span>
+                </div>
+                <button onclick="startSimulation('fire')" class="btn-primary">Start Simulation</button>
+            </div>
+
+            <div class="simulation-card" data-type="flood">
+                <div class="sim-header">
+                    <h3>🌊 Flood Response</h3>
+                    <span class="difficulty advanced">Advanced</span>
+                </div>
+                <p>Make critical decisions during flood emergency</p>
+                <div class="sim-details">
+                    <span>⏱️ 15-20 min</span>
+                    <span>📊 Advanced</span>
+                </div>
+                <button onclick="startSimulation('flood')" class="btn-primary">Start Simulation</button>
+            </div>
+
+            <div class="simulation-card" data-type="quiz">
+                <div class="sim-header">
+                    <h3>🧠 Safety Knowledge Quiz</h3>
+                    <span class="difficulty beginner">All Levels</span>
+                </div>
+                <p>Test your disaster preparedness knowledge</p>
+                <div class="sim-details">
+                    <span>⏱️ 5 min</span>
+                    <span>📊 Knowledge Test</span>
+                </div>
+                <button onclick="startSimulation('quiz')" class="btn-primary">Start Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="simulationModal" class="modal">
+        <div class="modal-content simulation-content">
+            <span class="close">&times;</span>
+            <div id="simulationArea"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+</body>
+</html>

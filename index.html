@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Preparedness Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛡️ DisasterPrep</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="emergency-kits.html">Emergency Kits</a></li>
+                <li><a href="simulations.html">Simulations</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="loginBtn" class="btn-primary">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Disaster Preparedness Education Platform</h1>
+            <p>Empowering Indian schools and colleges with life-saving knowledge</p>
+        </section>
+
+        <!-- Emergency Contacts -->
+        <section class="emergency-contacts">
+            <h2>🚨 Emergency Helplines</h2>
+            <div class="contact-grid">
+                <button onclick="makeCall('1078')" class="emergency-btn ndrf">NDRF: 1078</button>
+                <button onclick="makeCall('101')" class="emergency-btn fire">Fire: 101</button>
+                <button onclick="makeCall('108')" class="emergency-btn ambulance">Ambulance: 108</button>
+                <button onclick="makeCall('100')" class="emergency-btn police">Police: 100</button>
+            </div>
+        </section>
+
+        <!-- Interactive India Map Section -->
+        <section class="map-section">
+            <h2>India Disaster Risk Map</h2>
+            <div class="map-container">
+                <div class="india-map-wrapper">
+                    
+                    <!-- External SVG Map -->
+                    <object id="india-svg-map" 
+                            data="assets/svg/maps/india-map.svg" 
+                            type="image/svg+xml">
+                        <img src="assets/images/india-political-map.jpg" alt="India Disaster Risk Map">
+                    </object>
+                    
+                    <!-- Corrected Disaster Zone Overlays -->
+                    <div class="disaster-overlays">
+                        <!-- North India - Earthquake Zone -->
+                        <div class="disaster-overlay earthquake-zone" 
+                             data-region="North India" 
+                             data-disaster="earthquake" 
+                             data-intensity="Very High">
+                            <div class="zone-label">
+                                <span>⚡ North India</span>
+                                <small>Earthquake Risk</small>
+                            </div>
+                        </div>
+
+                        <!-- East India - Flood Zone -->
+                        <div class="disaster-overlay flood-zone" 
+                             data-region="East India" 
+                             data-disaster="flood" 
+                             data-intensity="High">
+                            <div class="zone-label">
+                                <span>🌊 East India</span>
+                                <small>Flood Risk</small>
+                            </div>
+                        </div>
+
+                        <!-- West India - Drought Zone -->
+                        <div class="disaster-overlay drought-zone" 
+                             data-region="West India" 
+                             data-disaster="drought" 
+                             data-intensity="High">
+                            <div class="zone-label">
+                                <span>🔥 West India</span>
+                                <small>Drought Risk</small>
+                            </div>
+                        </div>
+
+                        <!-- South India - Cyclone Zone -->
+                        <div class="disaster-overlay cyclone-zone" 
+                             data-region="South India" 
+                             data-disaster="cyclone" 
+                             data-intensity="Very High">
+                            <div class="zone-label">
+                                <span>🌀 South India</span>
+                                <small>Cyclone Risk</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Controls -->
+                    <div class="map-controls">
+                        <button class="control-btn" onclick="resetMapView()">🔄 Reset</button>
+                        <button class="control-btn" onclick="toggleAnimation()">⏯️ Animation</button>
+                        <button class="control-btn" onclick="showAllDisasters()">👁️ Show All</button>
+                        <button class="control-btn" onclick="downloadSVG()">💾 Download</button>
+                    </div>
+                    
+                    <!-- Risk Indicator -->
+                    <div class="risk-indicator" id="riskIndicator">
+                        <div class="risk-level">
+                            <span class="risk-text">Current Risk Level</span>
+                            <span class="risk-value" id="riskValue">MONITORING</span>
+                        </div>
+                        <div class="risk-update">Last updated: <span id="lastUpdate">Just now</span></div>
+                    </div>
+                </div>
+                
+                <!-- Map Legend -->
+                <div class="map-legend">
+                    <h4>🗺️ Disaster Risk Zones</h4>
+                    <div class="legend-item" data-filter="earthquake" onclick="filterByDisaster('earthquake')">
+                        <span class="legend-color earthquake"></span>
+                        <div class="legend-info">
+                            <span class="legend-name">Earthquake Zones</span>
+                            <small class="zone-count">(Northern States)</small>
+                        </div>
+                    </div>
+                    <div class="legend-item" data-filter="flood" onclick="filterByDisaster('flood')">
+                        <span class="legend-color flood"></span>
+                        <div class="legend-info">
+                            <span class="legend-name">Flood Prone Areas</span>
+                            <small class="zone-count">(Eastern States)</small>
+                        </div>
+                    </div>
+                    <div class="legend-item" data-filter="drought" onclick="filterByDisaster('drought')">
+                        <span class="legend-color drought"></span>
+                        <div class="legend-info">
+                            <span class="legend-name">Drought Areas</span>
+                            <small class="zone-count">(Western States)</small>
+                        </div>
+                    </div>
+                    <div class="legend-item" data-filter="cyclone" onclick="filterByDisaster('cyclone')">
+                        <span class="legend-color cyclone"></span>
+                        <div class="legend-info">
+                            <span class="legend-name">Cyclone Risk Zones</span>
+                            <small class="zone-count">(Southern States)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="legend-separator"></div>
+                    
+                    <div class="intensity-levels">
+                        <div class="intensity-item">
+                            <span class="intensity-dot very-high"></span>
+                            <span>Very High Risk</span>
+                        </div>
+                        <div class="intensity-item">
+                            <span class="intensity-dot high"></span>
+                            <span>High Risk</span>
+                        </div>
+                        <div class="intensity-item">
+                            <span class="intensity-dot medium"></span>
+                            <span>Medium Risk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Map Statistics -->
+            <div class="map-stats">
+                <div class="stat-item">
+                    <span class="stat-number">29</span>
+                    <span class="stat-label">States Covered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">156K</span>
+                    <span class="stat-label">Schools Mapped</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Real-time</span>
+                    <span class="stat-label">Risk Updates</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalRiskScore">72%</span>
+                    <span class="stat-label">Preparedness</span>
+                </div>
+            </div>
+            
+            <!-- Region Details Tooltip -->
+            <div id="regionTooltip" class="region-tooltip" style="display: none;">
+                <div class="tooltip-header">
+                    <h4 id="tooltipTitle">Region Name</h4>
+                    <span id="tooltipIntensity" class="intensity-badge">High Risk</span>
+                    <button class="tooltip-close" onclick="hideTooltip()">×</button>
+                </div>
+                <div class="tooltip-content">
+                    <div class="tooltip-stat">
+                        <span class="stat-label">Primary Disaster:</span>
+                        <span id="tooltipDisaster" class="stat-value">Type</span>
+                    </div>
+                    <div class="tooltip-stat">
+                        <span class="stat-label">Last Major Event:</span>
+                        <span id="tooltipLastEvent" class="stat-value">Date</span>
+                    </div>
+                    <div class="tooltip-stat">
+                        <span class="stat-label">Preparedness Score:</span>
+                        <span id="tooltipScore" class="stat-value">Score</span>
+                    </div>
+                    <div class="tooltip-actions">
+                        <button class="tooltip-btn primary" onclick="exploreRegion()">
+                            📚 Learn More
+                        </button>
+                        <button class="tooltip-btn secondary" onclick="startTraining()">
+                            🎯 Start Training
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platform Features -->
+        <section class="features">
+            <h2>Platform Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="location.href='simulations.html'">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Virtual Simulations</h3>
+                    <p>Practice emergency scenarios in realistic virtual environments</p>
+                    <div class="feature-stats">
+                        <span>15+ Scenarios</span> • <span>Interactive</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="location.href='emergency-kits.html'">
+                    <div class="feature-icon">📦</div>
+                    <h3>Emergency Kits</h3>
+                    <p>Complete guides with video tutorials and regional recommendations</p>
+                    <div class="feature-stats">
+                        <span>50+ Items</span> • <span>Video Guides</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="location.href='profile.html'">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor learning progress with detailed analytics and achievements</p>
+                    <div class="feature-stats">
+                        <span>Real-time</span> • <span>Gamified</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="location.href='admin.html'">
+                    <div class="feature-icon">👥</div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Manage institutional preparedness and track student performance</p>
+                    <div class="feature-stats">
+                        <span>Multi-role</span> • <span>Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Updates -->
+        <section class="updates-section">
+            <h2>Recent Updates</h2>
+            <div class="updates-grid">
+                <div class="update-item">
+                    <div class="update-icon">🚨</div>
+                    <div class="update-content">
+                        <h4>New Cyclone Alert System</h4>
+                        <p>Real-time cyclone tracking for coastal regions</p>
+                        <small>2 days ago</small>
+                    </div>
+                </div>
+                <div class="update-item">
+                    <div class="update-icon">🎮</div>
+                    <div class="update-content">
+                        <h4>Advanced Fire Simulation</h4>
+                        <p>New multi-floor evacuation scenarios added</p>
+                        <small>1 week ago</small>
+                    </div>
+                </div>
+                <div class="update-item">
+                    <div class="update-icon">📱</div>
+                    <div class="update-content">
+                        <h4>Mobile App Launch</h4>
+                        <p>Practice disaster preparedness on-the-go</p>
+                        <small>2 weeks ago</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to DisasterPrep</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userRole">Select Your Role</label>
+                    <select id="userRole" required>
+                        <option value="">Choose your role...</option>
+                        <option value="student">👨‍🎓 Student</option>
+                        <option value="teacher">👩‍🏫 Teacher</option>
+                        <option value="admin">👨‍💼 Administrator</option>
+                        <option value="janitor">👨‍🔧 Support Staff</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRegion">Your Region</label>
+                    <select id="userRegion" required>
+                        <option value="">Select your region...</option>
+                        <option value="north">🏔️ North India</option>
+                        <option value="south">🌴 South India</option>
+                        <option value="east">🌾 East India</option>
+                        <option value="west">🏜️ West India</option>
+                        <option value="coastal">🏖️ Coastal Areas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="acceptTerms">
+                        I agree to the terms and conditions
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Login & Start Learning</button>
+            </form>
+            <div class="modal-footer">
+                <p>New to DisasterPrep? <a href="#" onclick="showRegistration()">Create Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/external-svg-handler.js"></script>
+    
+    <!-- Enhanced Map Functionality -->
+    <script>
+        // Enhanced SVG Map Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMapInteractions();
+            updateRegionalStats();
+            
+            // Auto-update every 30 seconds
+            setInterval(updateRegionalStats, 30000);
+        });
+        
+        function initializeMapInteractions() {
+            // Add click handlers to disaster overlays
+            const overlays = document.querySelectorAll('.disaster-overlay');
+            
+            overlays.forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    const region = overlay.getAttribute('data-region');
+                    const disaster = overlay.getAttribute('data-disaster');
+                    const intensity = overlay.getAttribute('data-intensity');
+                    
+                    showRegionDetails(region, disaster, intensity, e);
+                });
+                
+                overlay.addEventListener('mouseenter', function() {
+                    this.classList.add('pulsing');
+                });
+                
+                overlay.addEventListener('mouseleave', function() {
+                    this.classList.remove('pulsing');
+                });
+            });
+        }
+        
+        function showRegionDetails(region, disaster, intensity, event) {
+            const tooltip = document.getElementById('regionTooltip');
+            
+            document.getElementById('tooltipTitle').textContent = region;
+            document.getElementById('tooltipDisaster').textContent = disaster.charAt(0).toUpperCase() + disaster.slice(1);
+            document.getElementById('tooltipIntensity').textContent = intensity + ' Risk';
+            document.getElementById('tooltipLastEvent').textContent = getLastEventData(region);
+            document.getElementById('tooltipScore').textContent = getPreparednessScore(region);
+            
+            // Position tooltip near click
+            tooltip.style.left = (event.pageX + 10) + 'px';
+            tooltip.style.top = (event.pageY - 50) + 'px';
+            tooltip.style.display = 'block';
+            
+            window.selectedRegion = region;
+        }
+        
+        function hideTooltip() {
+            document.getElementById('regionTooltip').style.display = 'none';
+        }
+        
+        function exploreRegion() {
+            if (window.selectedRegion) {
+                localStorage.setItem('selectedRegion', window.selectedRegion);
+                window.location.href = 'simulations.html';
+            }
+        }
+        
+        function startTraining() {
+            if (window.selectedRegion) {
+                localStorage.setItem('trainingRegion', window.selectedRegion);
+                window.location.href = 'simulations.html?mode=training';
+            }
+        }
+        
+        function getLastEventData(region) {
+            const eventData = {
+                'North India': 'Mar 2024',
+                'East India': 'Aug 2024',
+                'South India': 'Oct 2024',
+                'West India': 'Jan 2024'
+            };
+            return eventData[region] || 'N/A';
+        }
+        
+        function getPreparednessScore(region) {
+            const scores = {
+                'North India': '72%',
+                'East India': '78%',
+                'South India': '85%',
+                'West India': '69%'
+            };
+            return scores[region] || '70%';
+        }
+        
+        function updateRegionalStats() {
+            const totalRiskScore = document.getElementById('totalRiskScore');
+            const riskValue = document.getElementById('riskValue');
+            const lastUpdate = document.getElementById('lastUpdate');
+            
+            // Simulate real-time data updates
+            const score = Math.floor(Math.random() * 20) + 65; // 65-85%
+            totalRiskScore.textContent = score + '%';
+            
+            const riskLevels = ['MONITORING', 'ELEVATED', 'HIGH ALERT'];
+            const randomRisk = riskLevels[Math.floor(Math.random() * riskLevels.length)];
+            riskValue.textContent = randomRisk;
+            
+            lastUpdate.textContent = new Date().toLocaleTimeString();
+        }
+        
+        function resetMapView() {
+            const overlays = document.querySelectorAll('.disaster-overlay');
+            overlays.forEach(overlay => {
+                overlay.classList.remove('pulsing');
+                overlay.style.transform = 'scale(1)';
+            });
+            hideTooltip();
+        }
+        
+        function toggleAnimation() {
+            const overlays = document.querySelectorAll('.disaster-overlay');
+            overlays.forEach((overlay, index) => {
+                setTimeout(() => {
+                    overlay.classList.toggle('pulsing');
+                }, index * 200);
+            });
+        }
+        
+        function showAllDisasters() {
+            const overlays = document.querySelectorAll('.disaster-overlay');
+            overlays.forEach((overlay, index) => {
+                setTimeout(() => {
+                    overlay.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        overlay.style.transform = 'scale(1)';
+                    }, 1000);
+                }, index * 300);
+            });
+        }
+        
+        function downloadSVG() {
+            // Create a temporary link to download the map
+            const link = document.createElement('a');
+            link.href = 'assets/svg/maps/india-map.svg';
+            link.download = 'india-disaster-risk-map.svg';
+            link.click();
+        }
+        
+        function filterByDisaster(disaster) {
+            const overlays = document.querySelectorAll('.disaster-overlay');
+            overlays.forEach(overlay => {
+                if (overlay.getAttribute('data-disaster') === disaster) {
+                    overlay.style.opacity = '1';
+                    overlay.classList.add('pulsing');
+                } else {
+                    overlay.style.opacity = '0.3';
+                    overlay.classList.remove('pulsing');
+                }
+            });
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                overlays.forEach(overlay => {
+                    overlay.style.opacity = '1';
+                    overlay.classList.remove('pulsing');
+                });
+            }, 3000);
+        }
+        
+        function makeCall(number) {
+            if (confirm(`Call ${number}?`)) {
+                window.open(`tel:${number}`);
+            }
+        }
+        
+        // Login modal functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            document.getElementById('loginModal').style.display = 'block';
+        });
+        
+        document.querySelector('.close').addEventListener('click', function() {
+            document.getElementById('loginModal').style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

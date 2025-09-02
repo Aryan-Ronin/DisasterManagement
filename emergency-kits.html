@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Kits - DisasterPrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🛡️ DisasterPrep</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="emergency-kits.html" class="active">Emergency Kits</a></li>
+                <li><a href="simulations.html">Simulations</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Emergency Kits & Equipment</h1>
+        
+        <div class="kit-categories">
+            <button class="category-btn active" onclick="showCategory('all')">All Kits</button>
+            <button class="category-btn" onclick="showCategory('fire')">Fire Safety</button>
+            <button class="category-btn" onclick="showCategory('earthquake')">Earthquake</button>
+            <button class="category-btn" onclick="showCategory('flood')">Flood</button>
+            <button class="category-btn" onclick="showCategory('firstaid')">First Aid</button>
+        </div>
+
+        <div class="kits-grid">
+            <div class="kit-card" data-category="fire">
+                <h3>🧯 Fire Extinguisher</h3>
+                <div class="kit-content">
+                    <div class="video-placeholder">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Fire Extinguisher Usage"></iframe>
+                    </div>
+                    <div class="instructions">
+                        <h4>How to Use:</h4>
+                        <ol>
+                            <li><strong>Pull</strong> the safety pin</li>
+                            <li><strong>Aim</strong> at base of fire</li>
+                            <li><strong>Squeeze</strong> the handle</li>
+                            <li><strong>Sweep</strong> side to side</li>
+                        </ol>
+                        <div class="tips">
+                            <h5>📍 Regional Notes:</h5>
+                            <p>In schools with multiple floors, ensure extinguishers are placed every 30 meters.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kit-card" data-category="firstaid">
+                <h3>🏥 First Aid Kit</h3>
+                <div class="kit-content">
+                    <div class="video-placeholder">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="First Aid Basics"></iframe>
+                    </div>
+                    <div class="instructions">
+                        <h4>Essential Items:</h4>
+                        <ul>
+                            <li>Bandages and gauze</li>
+                            <li>Antiseptic wipes</li>
+                            <li>Pain relievers</li>
+                            <li>Emergency contact list</li>
+                        </ul>
+                        <div class="tips">
+                            <h5>📍 Regional Notes:</h5>
+                            <p>In flood-prone areas, keep kits in waterproof containers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kit-card" data-category="earthquake">
+                <h3>🏢 Earthquake Safety Kit</h3>
+                <div class="kit-content">
+                    <div class="video-placeholder">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Drop, Cover, Hold"></iframe>
+                    </div>
+                    <div class="instructions">
+                        <h4>Kit Contents:</h4>
+                        <ul>
+                            <li>Emergency whistle</li>
+                            <li>Flashlight with batteries</li>
+                            <li>Water bottles</li>
+                            <li>Emergency blanket</li>
+                        </ul>
+                        <div class="tips">
+                            <h5>📍 Regional Notes:</h5>
+                            <p>Essential in North India's seismic zones. Keep under sturdy desks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kit-card" data-category="flood">
+                <h3>🌊 Flood Emergency Kit</h3>
+                <div class="kit-content">
+                    <div class="video-placeholder">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flood Safety"></iframe>
+                    </div>
+                    <div class="instructions">
+                        <h4>Kit Contents:</h4>
+                        <ul>
+                            <li>Life jackets/flotation devices</li>
+                            <li>Waterproof bags</li>
+                            <li>Emergency rope</li>
+                            <li>Water purification tablets</li>
+                        </ul>
+                        <div class="tips">
+                            <h5>📍 Regional Notes:</h5>
+                            <p>Critical for Eastern states and coastal schools during monsoons.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        function showCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.kit-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
